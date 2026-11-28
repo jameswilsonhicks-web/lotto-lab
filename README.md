@@ -1,6 +1,6 @@
-# Lotto Lab
+# Lottery Lab
 
-The web version of the Lotto Lab app, plus public Canadian lottery draw data.
+The web version of the Lottery Lab app, plus public Canadian lottery draw data.
 
 - **App:** https://jameswilsonhicks-web.github.io/lotto-lab/ — on iPhone, open it in Safari,
   tap Share, then **Add to Home Screen**.

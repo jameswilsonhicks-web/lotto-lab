@@ -1,6 +1,6 @@
 {
-  "name": "Lotto Lab",
-  "short_name": "Lotto Lab",
+  "name": "Lottery Lab",
+  "short_name": "Lottery Lab",
   "start_url": "/lotto-lab/",
   "scope": "/lotto-lab/",
   "display": "standalone",
