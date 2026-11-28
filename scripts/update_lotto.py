@@ -30,6 +30,7 @@ OUT_DIR = ROOT / "site" / "data"
 KEEP_YEARS = 6  # the app analyses 5 years; keep a little extra history
 
 BASE = "https://www.playnow.com/resources/documents/downloadable-numbers/"
+NY = "https://data.ny.gov/api/views/"
 
 GAMES = {
     "649": {
@@ -70,6 +71,31 @@ GAMES = {
         "region": "BC",
         "optional": True,
         "urls": [BASE + f for f in ("bc49.zip", "BC49.zip", "bc-49.zip", "Bc49.zip")],
+    },
+    # US games, from New York State's open data (data.ny.gov). "b" holds the Powerball / Mega Ball.
+    "powerball": {
+        "name": "Powerball",
+        "country": "US",
+        "max": 69,
+        "pick": 5,
+        "bonusMax": 26,
+        "bonusName": "Powerball",
+        "drawDays": [1, 3, 6],  # Monday, Wednesday, Saturday
+        "optional": True,
+        "format": "ny",
+        "urls": [NY + "d6yy-54nr/rows.csv?accessType=DOWNLOAD"],
+    },
+    "megamillions": {
+        "name": "Mega Millions",
+        "country": "US",
+        "max": 70,
+        "pick": 5,
+        "bonusMax": 25,  # 1-25 until April 2025, 1-24 since
+        "bonusName": "Mega Ball",
+        "drawDays": [2, 5],  # Tuesday, Friday
+        "optional": True,
+        "format": "ny",
+        "urls": [NY + "5xaw-6ayf/rows.csv?accessType=DOWNLOAD"],
     },
 }
 
@@ -120,6 +146,27 @@ def csv_texts(blob: bytes) -> list[str]:
                 if n.lower().endswith((".csv", ".txt"))
             ]
     return [blob.decode("utf-8-sig", errors="replace")]
+
+
+def parse_ny(text: str, game: dict) -> list[dict]:
+    """New York open-data CSV: Draw Date, Winning Numbers ("01 02 03 04 05 [PB]"), [Mega Ball], ..."""
+    rows = list(csv.DictReader(io.StringIO(text)))
+    if rows:
+        print(f"  header: {list(rows[0].keys())}")
+    out = []
+    for r in rows:
+        r = {k.strip().upper(): (v or "").strip() for k, v in r.items() if k}
+        d = parse_date(r.get("DRAW DATE", ""))
+        try:
+            nums = [int(x) for x in r.get("WINNING NUMBERS", "").split()]
+            extra = int(r["MEGA BALL"]) if r.get("MEGA BALL") else nums[game["pick"]]
+        except (ValueError, IndexError):
+            continue
+        main = sorted(nums[: game["pick"]])
+        if not d or len(set(main)) != game["pick"] or not all(1 <= n <= game["max"] for n in main) or not 1 <= extra <= game["bonusMax"]:
+            continue
+        out.append({"date": d.isoformat(), "n": main, "b": extra})
+    return out
 
 
 def parse_draws(text: str, game: dict) -> list[dict]:
@@ -187,8 +234,9 @@ def main() -> int:
         print(g["name"])
         try:
             draws: list[dict] = []
+            parse = parse_ny if g.get("format") == "ny" else parse_draws
             for text in csv_texts(fetch_first(g["urls"])):
-                draws.extend(parse_draws(text, g))
+                draws.extend(parse(text, g))
             draws = sorted({d["date"]: d for d in draws}.values(), key=lambda d: d["date"])
             draws = [d for d in draws if d["date"] >= cutoff]
             if len(draws) < 100:
@@ -202,7 +250,7 @@ def main() -> int:
             if not prev:
                 continue
             draws = prev["draws"]
-        games_out[key] = {k: g[k] for k in ("name", "max", "pick", "drawDays", "since", "bonusMax", "bonusName", "region") if k in g} | {"draws": draws}
+        games_out[key] = {k: g[k] for k in ("name", "max", "pick", "drawDays", "since", "bonusMax", "bonusName", "region", "country") if k in g} | {"draws": draws}
 
     if not games_out:
         print("No data for any game; nothing written.", file=sys.stderr)
