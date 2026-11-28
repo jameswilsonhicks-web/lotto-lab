@@ -1,0 +1,17 @@
+{
+  "name": "Lotto Lab",
+  "short_name": "Lotto Lab",
+  "start_url": "/lotto-lab/",
+  "scope": "/lotto-lab/",
+  "display": "standalone",
+  "background_color": "#EDF1F6",
+  "theme_color": "#0E1A2E",
+  "icons": [
+    {
+      "src": "/lotto-lab/icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
