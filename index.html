@@ -31,6 +31,13 @@
 <meta name="apple-mobile-web-app-title" content="Lottery Lab">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#EDF1F6">
+<script>
+(function(){
+  window.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="SCRIPT"&&!sessionStorage.getItem("ll-reload")){sessionStorage.setItem("ll-reload","1");location.replace(location.pathname+"?v="+Date.now());}},true);
+  setTimeout(function(){var r=document.getElementById("root");if(r&&!r.children.length){document.body.innerHTML='<div style="font:17px -apple-system,sans-serif;padding:40px 24px;text-align:center;color:#122033"><p style="font-size:22px;font-weight:800">Lottery Lab did not load</p><p><a href="'+location.pathname+'?v='+Date.now()+'" style="color:#2F6FD1;font-weight:700">Tap here to reload</a></p></div>';}},8000);
+  window.addEventListener("load",function(){setTimeout(function(){sessionStorage.removeItem("ll-reload");},3000);});
+})();
+</script>
 </head>
 
   <body>
@@ -38,6 +45,6 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/lotto-lab/_expo/static/js/web/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js" defer></script><script src="/lotto-lab/_expo/static/js/web/__common-1f9e0260d78d4bd67bd3e12550283603.js" defer></script><script src="/lotto-lab/_expo/static/js/web/entry-a3541337106fde740078cea1ef0f55cd.js" defer></script>
+  <script src="/lotto-lab/_expo/static/js/web/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js" defer></script><script src="/lotto-lab/_expo/static/js/web/__common-63bf548c1c5051b6a807b532acbf40bd.js" defer></script><script src="/lotto-lab/_expo/static/js/web/entry-ee756ade9b32a2f970f8b3325fb5cfa8.js" defer></script>
 </body>
 </html>
