@@ -90,6 +90,18 @@ def score(entries: list[dict], results: dict) -> tuple[dict, list]:
             continue  # not drawn yet
         scored.append({**e, **prize_for(e["game"], e["nums"], e["extra"], d)})
     scored.sort(key=lambda x: (x["draw"], x["id"]))
+    # Systems are shown as "System 1", "System 2"... per player (in the order they joined), never by name,
+    # so nobody can tell how anyone picks their numbers.
+    first: dict[tuple, str] = {}
+    for e in sorted(entries, key=lambda x: (x.get("created") or "", x["draw"] or "")):
+        if e.get("uid") and e.get("sys"):
+            first.setdefault((e["uid"], e["sys"]), e.get("created") or "")
+    label = {}
+    for uid in {u for u, _ in first}:
+        for i, (_, sid) in enumerate(sorted(((first[k], k[1]) for k in first if k[0] == uid)), 1):
+            label[(uid, sid)] = f"System {i}"
+    for s in scored:
+        s["sysName"] = label.get((s["uid"], s["sys"]), "System")
 
     boards, wall = {}, []
     for country in ("CA", "US"):
