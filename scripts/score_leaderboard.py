@@ -21,6 +21,18 @@ PRIZES = json.loads((Path(__file__).parent / "prizes.json").read_text())
 PROJECT = os.environ.get("FIREBASE_PROJECT", "lottery-lab-7598d")
 BIG_WIN = 1000
 TOP = 100
+# Same nickname filter as the app (app/src/engine/names.ts). Reported players go in hidden.json by uid or nickname.
+BLOCK = ["fuck", "shit", "cunt", "bitch", "nigg", "fag", "slut", "whore", "rape", "nazi", "hitler", "retard",
+         "dick", "cock", "pussy", "penis", "vagina", "porn", "sex", "kkk", "spic", "chink", "kike", "twat", "wank", "bastard", "asshole"]
+SWAP = {"0": "o", "1": "i", "!": "i", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b", "@": "a", "$": "s"}
+HIDDEN_FILE = Path(__file__).parent / "hidden.json"
+HIDDEN = json.loads(HIDDEN_FILE.read_text()) if HIDDEN_FILE.exists() else {"uids": [], "names": []}
+
+
+def clean_name(name: str) -> bool:
+    sq = "".join(SWAP.get(c, c) for c in (name or "").lower())
+    sq = "".join(c for c in sq if "a" <= c <= "z")
+    return not any(w in sq for w in BLOCK)
 
 
 def fetch_entries(token: str) -> list[dict]:
@@ -57,6 +69,8 @@ def prize_for(game: str, nums: list[int], extra, draw: dict) -> dict:
 def valid(e: dict, draws: dict) -> bool:
     """Only well-formed lines for a known game, sent before draw day (the database rules enforce this too)."""
     if e["game"] not in PRIZES or not e["draw"] or not e["uid"] or not e["sys"]:
+        return False
+    if not clean_name(e["name"]) or e["uid"] in HIDDEN["uids"] or (e["name"] or "").strip().lower() in [n.lower() for n in HIDDEN["names"]]:
         return False
     if e["country"] != PRIZES[e["game"]]["country"]:
         return False
