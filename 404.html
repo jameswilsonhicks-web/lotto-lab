@@ -38,6 +38,7 @@
   window.addEventListener("load",function(){setTimeout(function(){sessionStorage.removeItem("ll-reload");},3000);});
 })();
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/lotto-lab/sw.js",{scope:"/lotto-lab/"}).catch(function(){});});}</script>
 </head>
 
   <body>
