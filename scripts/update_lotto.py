@@ -28,6 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "site" / "data"
 KEEP_YEARS = 6  # the app analyses 5 years; keep a little extra history
+# ...and never less than every draw since Lotto 6/49 and Lotto Max went computer-drawn (the app's "Computer era" window).
+COMPUTER_ERA = "2019-05-14"
 
 BASE = "https://www.playnow.com/resources/documents/downloadable-numbers/"
 NY = "https://data.ny.gov/api/views/"
@@ -226,7 +228,7 @@ def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out_json = OUT_DIR / "draws.json"
     existing = json.loads(out_json.read_text()) if out_json.exists() else {"games": {}}
-    cutoff = (dt.date.today() - dt.timedelta(days=365 * KEEP_YEARS + 2)).isoformat()
+    cutoff = min((dt.date.today() - dt.timedelta(days=365 * KEEP_YEARS + 2)).isoformat(), COMPUTER_ERA)
 
     games_out = {}
     failures = []
