@@ -1,0 +1,348 @@
+{
+ "649": {
+  "name": "Lotto 6/49",
+  "country": "CA",
+  "extra": false,
+  "prizes": [
+   {
+    "match": 6,
+    "amount": 5000000,
+    "label": "Jackpot"
+   },
+   {
+    "match": 5,
+    "bonus": true,
+    "amount": 150000,
+    "label": "5 + bonus",
+    "est": true
+   },
+   {
+    "match": 5,
+    "amount": 2500,
+    "label": "5 of 6",
+    "est": true
+   },
+   {
+    "match": 4,
+    "amount": 75,
+    "label": "4 of 6",
+    "est": true
+   },
+   {
+    "match": 3,
+    "amount": 10,
+    "label": "3 of 6"
+   },
+   {
+    "match": 2,
+    "bonus": true,
+    "amount": 5,
+    "label": "2 + bonus"
+   },
+   {
+    "match": 2,
+    "amount": 3,
+    "label": "Free play"
+   }
+  ]
+ },
+ "max": {
+  "name": "Lotto Max",
+  "country": "CA",
+  "extra": false,
+  "prizes": [
+   {
+    "match": 7,
+    "amount": 10000000,
+    "label": "Jackpot",
+    "est": true
+   },
+   {
+    "match": 6,
+    "bonus": true,
+    "amount": 90000,
+    "label": "6 + bonus",
+    "est": true
+   },
+   {
+    "match": 6,
+    "amount": 4000,
+    "label": "6 of 7",
+    "est": true
+   },
+   {
+    "match": 5,
+    "bonus": true,
+    "amount": 5000,
+    "label": "5 + bonus",
+    "est": true
+   },
+   {
+    "match": 5,
+    "amount": 300,
+    "label": "5 of 7",
+    "est": true
+   },
+   {
+    "match": 4,
+    "bonus": true,
+    "amount": 150,
+    "label": "4 + bonus",
+    "est": true
+   },
+   {
+    "match": 4,
+    "amount": 20,
+    "label": "4 of 7"
+   },
+   {
+    "match": 3,
+    "bonus": true,
+    "amount": 20,
+    "label": "3 + bonus"
+   },
+   {
+    "match": 3,
+    "amount": 6,
+    "label": "Free play"
+   }
+  ]
+ },
+ "dailygrand": {
+  "name": "Daily Grand",
+  "country": "CA",
+  "extra": true,
+  "prizes": [
+   {
+    "match": 5,
+    "bonus": true,
+    "amount": 7000000,
+    "label": "$1,000 a day for life",
+    "est": true
+   },
+   {
+    "match": 5,
+    "amount": 500000,
+    "label": "$25,000 a year for life",
+    "est": true
+   },
+   {
+    "match": 4,
+    "bonus": true,
+    "amount": 1000,
+    "label": "4 + Grand"
+   },
+   {
+    "match": 4,
+    "amount": 500,
+    "label": "4 of 5"
+   },
+   {
+    "match": 3,
+    "bonus": true,
+    "amount": 100,
+    "label": "3 + Grand"
+   },
+   {
+    "match": 3,
+    "amount": 20,
+    "label": "3 of 5"
+   },
+   {
+    "match": 2,
+    "bonus": true,
+    "amount": 10,
+    "label": "2 + Grand"
+   },
+   {
+    "match": 1,
+    "bonus": true,
+    "amount": 4,
+    "label": "1 + Grand"
+   },
+   {
+    "match": 0,
+    "bonus": true,
+    "amount": 3,
+    "label": "Free play"
+   }
+  ]
+ },
+ "bc49": {
+  "name": "BC/49",
+  "country": "CA",
+  "extra": false,
+  "prizes": [
+   {
+    "match": 6,
+    "amount": 2000000,
+    "label": "Jackpot",
+    "est": true
+   },
+   {
+    "match": 5,
+    "bonus": true,
+    "amount": 50000,
+    "label": "5 + bonus",
+    "est": true
+   },
+   {
+    "match": 5,
+    "amount": 1500,
+    "label": "5 of 6",
+    "est": true
+   },
+   {
+    "match": 4,
+    "amount": 50,
+    "label": "4 of 6",
+    "est": true
+   },
+   {
+    "match": 3,
+    "amount": 10,
+    "label": "3 of 6",
+    "est": true
+   },
+   {
+    "match": 2,
+    "bonus": true,
+    "amount": 5,
+    "label": "2 + bonus",
+    "est": true
+   },
+   {
+    "match": 2,
+    "amount": 2,
+    "label": "Free play",
+    "est": true
+   }
+  ]
+ },
+ "powerball": {
+  "name": "Powerball",
+  "country": "US",
+  "extra": true,
+  "prizes": [
+   {
+    "match": 5,
+    "bonus": true,
+    "amount": 20000000,
+    "label": "Jackpot",
+    "est": true
+   },
+   {
+    "match": 5,
+    "amount": 1000000,
+    "label": "5 of 5"
+   },
+   {
+    "match": 4,
+    "bonus": true,
+    "amount": 50000,
+    "label": "4 + Powerball"
+   },
+   {
+    "match": 4,
+    "amount": 100,
+    "label": "4 of 5"
+   },
+   {
+    "match": 3,
+    "bonus": true,
+    "amount": 100,
+    "label": "3 + Powerball"
+   },
+   {
+    "match": 3,
+    "amount": 7,
+    "label": "3 of 5"
+   },
+   {
+    "match": 2,
+    "bonus": true,
+    "amount": 7,
+    "label": "2 + Powerball"
+   },
+   {
+    "match": 1,
+    "bonus": true,
+    "amount": 4,
+    "label": "1 + Powerball"
+   },
+   {
+    "match": 0,
+    "bonus": true,
+    "amount": 4,
+    "label": "Powerball"
+   }
+  ]
+ },
+ "megamillions": {
+  "name": "Mega Millions",
+  "country": "US",
+  "extra": true,
+  "prizes": [
+   {
+    "match": 5,
+    "bonus": true,
+    "amount": 50000000,
+    "label": "Jackpot",
+    "est": true
+   },
+   {
+    "match": 5,
+    "amount": 2000000,
+    "label": "5 of 5",
+    "est": true
+   },
+   {
+    "match": 4,
+    "bonus": true,
+    "amount": 20000,
+    "label": "4 + Mega Ball",
+    "est": true
+   },
+   {
+    "match": 4,
+    "amount": 1000,
+    "label": "4 of 5",
+    "est": true
+   },
+   {
+    "match": 3,
+    "bonus": true,
+    "amount": 400,
+    "label": "3 + Mega Ball",
+    "est": true
+   },
+   {
+    "match": 3,
+    "amount": 20,
+    "label": "3 of 5",
+    "est": true
+   },
+   {
+    "match": 2,
+    "bonus": true,
+    "amount": 20,
+    "label": "2 + Mega Ball",
+    "est": true
+   },
+   {
+    "match": 1,
+    "bonus": true,
+    "amount": 14,
+    "label": "1 + Mega Ball",
+    "est": true
+   },
+   {
+    "match": 0,
+    "bonus": true,
+    "amount": 10,
+    "label": "Mega Ball",
+    "est": true
+   }
+  ]
+ }
+}

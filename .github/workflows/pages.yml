@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write # lets the job prove to Google Cloud that it is this repo's main branch (no stored keys)
 
 concurrency:
   group: publish
@@ -27,6 +28,22 @@ jobs:
           python-version: "3.12"
       - name: Download latest draws
         run: python scripts/update_lotto.py
+        continue-on-error: true
+      # Leaderboard: sign in to Google Cloud with GitHub's keyless link (read-only access to the shared lines),
+      # then score every line against the results. Only scores are published, never lines.
+      - name: Sign in to Google Cloud (keyless, read-only)
+        id: gcp
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/922466650177/locations/global/workloadIdentityPools/github/providers/lotto-lab
+          service_account: lb-scorer@lottery-lab-7598d.iam.gserviceaccount.com
+          token_format: access_token
+        continue-on-error: true
+      - name: Score the leaderboard
+        if: steps.gcp.outputs.access_token != ''
+        env:
+          FIRESTORE_TOKEN: ${{ steps.gcp.outputs.access_token }}
+        run: python scripts/score_leaderboard.py
         continue-on-error: true
       - name: Commit new data
         run: |
