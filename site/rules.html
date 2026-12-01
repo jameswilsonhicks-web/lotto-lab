@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firestore rules</title>
+<style>
+:root { --bg:#EDF1F6; --card:#fff; --ink:#122033; --muted:#55657C; --btn:#2F6FD1; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0B1423; --card:#14213A; --ink:#E8EEF7; --muted:#9FB0C8; } }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.4 -apple-system, system-ui, sans-serif; padding:16px; }
+button { width:100%; padding:18px; font-size:20px; font-weight:700; border:0; border-radius:14px; background:var(--btn); color:#fff; }
+pre { background:var(--card); padding:12px; border-radius:12px; font-size:11px; white-space:pre-wrap; word-break:break-all; color:var(--muted); }
+p { color:var(--muted); }
+</style></head><body>
+<h2>Lottery Lab: Firestore rules</h2>
+<p>Tap the button, then paste into Firebase → Firestore → Rules, and tap Publish.</p>
+<button id="b">Copy the rules</button>
+<pre id="r">rules_version = &#x27;2&#x27;;
+
+// Lottery Lab: paste this into Firebase console &gt; Firestore Database &gt; Rules, then Publish.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // Leaderboard lines. Nobody can read them through the app: lines stay private. The scorer reads them with
+    // its own service account, which these rules don&#x27;t apply to. A signed-in app can add its own lines,
+    // only before draw day (UTC), and never change or delete them afterwards.
+    match /entries/{id} {
+      allow read: if false;
+      allow create: if request.auth != null
+        &amp;&amp; request.resource.data.uid == request.auth.uid
+        &amp;&amp; id == request.auth.uid + &#x27;_&#x27; + request.resource.data.sys + &#x27;_&#x27; + request.resource.data.draw
+        &amp;&amp; request.resource.data.draw is string
+        &amp;&amp; request.resource.data.draw.matches(&#x27;[0-9]{4}-[0-9]{2}-[0-9]{2}&#x27;)
+        &amp;&amp; timestamp.date(int(request.resource.data.draw[0:4]), int(request.resource.data.draw[5:7]), int(request.resource.data.draw[8:10])) &gt; request.time
+        &amp;&amp; request.resource.data.name is string &amp;&amp; request.resource.data.name.size() &lt;= 20
+        &amp;&amp; request.resource.data.nums is list &amp;&amp; request.resource.data.nums.size() &lt;= 8;
+      allow update, delete: if false;
+    }
+
+    // &quot;Contact&quot; messages. Apps can send; nobody can read them except you, in the Firebase console.
+    match /messages/{id} {
+      allow create: if request.auth != null
+        &amp;&amp; request.resource.data.uid == request.auth.uid
+        &amp;&amp; request.resource.data.keys().hasOnly([&#x27;uid&#x27;, &#x27;text&#x27;, &#x27;name&#x27;, &#x27;sent&#x27;, &#x27;app&#x27;, &#x27;platform&#x27;])
+        &amp;&amp; request.resource.data.text is string
+        &amp;&amp; request.resource.data.text.size() &gt; 0 &amp;&amp; request.resource.data.text.size() &lt;= 2000
+        &amp;&amp; request.resource.data.name is string &amp;&amp; request.resource.data.name.size() &lt;= 40;
+      allow read, update, delete: if false;
+    }
+  }
+}
+</pre>
+<script>
+const b = document.getElementById("b"), r = document.getElementById("r").textContent;
+b.onclick = async () => {
+  try { await navigator.clipboard.writeText(r); }
+  catch (e) { const t = document.createElement("textarea"); t.value = r; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  b.textContent = "✓ Copied! Now paste in Firebase";
+};
+</script>
+</body></html>
