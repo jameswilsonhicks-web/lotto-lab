@@ -42,7 +42,7 @@ service cloud.firestore {
     }
 
     // Head-to-head challenges between friends. Anyone with the 8-letter code can open a challenge (codes can't be
-    // listed or guessed in practice) and join it under their nickname. Each player sends one line per draw, before
+    // listed or guessed in practice) and join it under their nickname. Each player sends their lines for each draw (one per system they entered), before
     // draw day, and can never change it. Players in the challenge can see each other's lines only once that draw
     // is over (6am UTC the day after), so nobody can copy anybody.
     function day(d) { return timestamp.date(int(d[0:4]), int(d[5:7]), int(d[8:10])); }
@@ -74,12 +74,12 @@ service cloud.firestore {
           && request.time > day(lid[lid.size() - 10:lid.size()]) + duration.value(30, 'h');
         allow list, update, delete: if false;
         allow create: if member(cid)
-          && request.resource.data.keys().hasOnly(['uid', 'draw', 'nums', 'extra'])
+          && request.resource.data.keys().hasOnly(['uid', 'draw', 'lines'])
           && request.resource.data.uid == request.auth.uid
           && request.resource.data.draw is string && request.resource.data.draw.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
           && lid == request.auth.uid + '_' + request.resource.data.draw
           && day(request.resource.data.draw) > request.time
-          && request.resource.data.nums is list && request.resource.data.nums.size() <= 8;
+          && request.resource.data.lines is list && request.resource.data.lines.size() >= 1 && request.resource.data.lines.size() <= 20;
       }
     }
 
