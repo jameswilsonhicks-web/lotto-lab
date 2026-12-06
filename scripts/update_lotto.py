@@ -230,6 +230,11 @@ def main() -> int:
     existing = json.loads(out_json.read_text()) if out_json.exists() else {"games": {}}
     cutoff = min((dt.date.today() - dt.timedelta(days=365 * KEEP_YEARS + 2)).isoformat(), COMPUTER_ERA)
 
+    # Draws added by hand while a download source is down (lotto/data/manual.json style: {"649": [{"date", "n", "b"}]}).
+    # Only draws confirmed by two independent sources go in there. A downloaded draw for the same date always wins.
+    manual_path = OUT_DIR / "manual.json"
+    manual = json.loads(manual_path.read_text()) if manual_path.exists() else {}
+
     games_out = {}
     failures = []
     for key, g in GAMES.items():
@@ -246,12 +251,18 @@ def main() -> int:
             print(f"  {len(draws)} draws, {draws[0]['date']} .. {draws[-1]['date']}")
         except Exception as e:  # noqa: BLE001
             print(f"  FAILED: {e}", file=sys.stderr)
-            if not g.get("optional"):
-                failures.append(key)
             prev = existing.get("games", {}).get(key)
             if not prev:
+                if not g.get("optional"):
+                    failures.append(key)
                 continue
-            draws = prev["draws"]
+            draws = prev["draws"]  # keep what we had; the source may just be down for a while
+        if manual.get(key):
+            have = {d["date"] for d in draws}
+            add = [d for d in manual[key] if d["date"] not in have and len(d["n"]) == g["pick"]]
+            if add:
+                print(f"  + {len(add)} hand-added draw(s): {', '.join(d['date'] for d in add)}")
+                draws = sorted(draws + add, key=lambda d: d["date"])
         games_out[key] = {k: g[k] for k in ("name", "max", "pick", "drawDays", "since", "bonusMax", "bonusName", "region", "country") if k in g} | {"draws": draws}
 
     if not games_out:
